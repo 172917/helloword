@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>helloword · 你好，世界！</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8e6;color:#193c32;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+main{position:relative;isolation:isolate;min-height:max(580px,100svh);overflow:hidden;background:linear-gradient(#fff9eb,#ffeec8)}
+header{display:flex;align-items:center;justify-content:space-between;padding:4vh 6vw}
+strong{display:flex;align-items:center;gap:9px;font:bold 24px "Trebuchet MS",sans-serif;letter-spacing:-1px}
+button{border:1px solid #193c3266;background:transparent;padding:9px 17px;border-radius:40px;color:inherit;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer}
+button:hover{background:#193c32;color:white}
+section{text-align:center;position:absolute;top:20%;width:100%}
+h1{font:900 min(13vw,19vh)/1.15 "Arial Black","Microsoft YaHei",sans-serif;letter-spacing:-.07em;margin:0}
+h1 span{color:#f66a30}
+p{font-size:clamp(16px,1.6vw,24px);letter-spacing:.1em;margin:2vh 0}
+.land{position:absolute;bottom:0;width:100%;height:48%;z-index:-1}
+.sun{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:min(43vh,70vw);z-index:-2}
+.sky{position:absolute;bottom:20%;width:100%;height:43%;z-index:-3}
+@media(max-aspect-ratio:1/1){.sun{bottom:12%}.land{height:36%}section{top:24%}.sky{bottom:28%}strong{font-size:20px}}
+@media(prefers-reduced-motion:no-preference){#eyes{transform-origin:150px 140px;animation:blink 5s infinite}@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}}
+</style>
+<main>
+<header>
+<strong><svg width="32" height="32" viewBox="-16 -16 32 32" aria-hidden="true"><path d="M0 -16V16M-16 0H16M-11 -11L11 11M11 -11L-11 11" stroke="#fa692e" stroke-width="6"/></svg>helloword</strong>
+<button lang="en">English</button>
+</header>
+<section aria-live="polite">
+<h1>你好，世界<span>！</span></h1>
+<p>欢迎来到我的第一个网页</p>
+</section>
+<svg class="sky" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#fffdf5" d="M-40 105Q-5 46 50 60C70 -22 199 -14 205 70Q263 48 295 105ZM937 165Q951 127 996 130C1012 54 1121 50 1146 119Q1206 89 1245 165Z"/>
+<path fill="none" stroke="#193c32" stroke-width="4" stroke-linecap="round" d="M794 71q14 -3 22 10q4 -15 18 -18M855 40q11 -2 16 8q4 -11 14 -12M310 163q13 -2 20 9q4 -13 16 -16"/>
+</svg>
+<svg class="sun" viewBox="0 0 300 300" aria-hidden="true">
+<circle cx="150" cy="150" r="134" fill="none" stroke="#ff8036" stroke-width="26" stroke-dasharray="7 35.1"/>
+<circle cx="150" cy="150" r="108" fill="#ff8036"/>
+<g id="eyes" fill="#193c32"><ellipse cx="120" cy="140" rx="7" ry="14"/><ellipse cx="180" cy="140" rx="7" ry="14"/></g>
+<path d="M132 163Q150 187 168 163" fill="none" stroke="#193c32" stroke-width="6" stroke-linecap="round"/>
+<path stroke="#ff582b" stroke-width="14" stroke-linecap="round" d="M90 161h11m98 0h11"/>
+</svg>
+<svg class="land" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#a8c968" d="M0 135Q215 118 655 327L1200 310V400H0Z"/>
+<path fill="#619951" d="M0 380Q392 330 775 230T1200 155V400H0Z"/>
+<path fill="#28664b" d="M0 218C349 216 519 381 1200 372V400H0Z"/>
+<path fill="#194839" d="M579 400Q1000 306 1200 276V400Z"/>
+<g stroke="#ffe39b" stroke-linecap="round" stroke-width="8"><path d="M90 295h1m37 25h1m50 -37h1m851 56h1m60 27h1m26 -44h1"/></g>
+</svg>
+</main>
+<script>
+const button=document.querySelector('button');
+button.onclick=()=>{
+  const english=document.documentElement.lang!=='en';
+  document.documentElement.lang=english?'en':'zh-CN';
+  document.querySelector('h1').firstChild.data=english?'Hello, World':'你好，世界';
+  document.querySelector('span').textContent=english?'!':'！';
+  document.querySelector('p').textContent=english?'Welcome to my first website':'欢迎来到我的第一个网页';
+  button.textContent=english?'中文':'English';
+  button.lang=english?'zh-CN':'en';
+  document.title='helloword · '+document.querySelector('h1').textContent;
+};
+</script>
+</html>
+
