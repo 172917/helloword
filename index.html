@@ -749,15 +749,6 @@
             </svg>
             粘贴剪贴板
           </button>
-          <button id="sampleBtn" class="btn" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="16" y1="13" x2="8" y2="13"/>
-              <line x1="16" y1="17" x2="8" y2="17"/>
-            </svg>
-            填入示例
-          </button>
         </div>
         <div class="toolbar-group">
           <button id="clearBtn" class="btn btn-ghost btn-danger-soft" type="button">
@@ -1105,7 +1096,6 @@
       var resultsSection = document.getElementById("resultsSection");
       var parseHints = document.getElementById("parseHints");
       var pasteBtn = document.getElementById("pasteBtn");
-      var sampleBtn = document.getElementById("sampleBtn");
       var clearBtn = document.getElementById("clearBtn");
       var toastEl = document.getElementById("toast");
       var themeToggle = document.getElementById("themeToggle");
@@ -1115,12 +1105,6 @@
       var passwordVisibility = {}; // index -> boolean (true = visible)
       var toastTimer = null;
       var totpTimer = null;
-
-      var SAMPLE_TEXT =
-        "[jacuzzi_daubers.9e@icloud.com----YG](mailto:jacuzzi_daubers.9e@icloud.com----YG)^!Q@JK2DbVa4bO----7QYDCEKZ4EK2MSNLMBNX25HKMO6F3RYH----https://icloud.tongsheep.cyou/api/v1/gpt/otp?token=gpt_HoTcBw3KfX6hD0FTM5pXp93ozYtDTEtZclJY6B0C60Q\n" +
-        "邮箱----密码----2FA\n" +
-        "2FA取码网址： https://2fa.fun/\n" +
-        "备用2FA取码网站： https://basetoolbox.com/zh/2fa/";
 
       var ICONS = {
         copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
@@ -1416,12 +1400,6 @@
           rawInput.focus();
           showToast("请直接按 Ctrl+V 粘贴到输入框");
         }
-      });
-
-      sampleBtn.addEventListener("click", function () {
-        rawInput.value = SAMPLE_TEXT;
-        renderResults();
-        showToast("已填入示例文本");
       });
 
       clearBtn.addEventListener("click", function () {
